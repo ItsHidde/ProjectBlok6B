@@ -22,15 +22,12 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
         $this->call([
-            TicketSeeder::class,
-            GenreSeeder::class,
             CinemaSeeder::class,
             HallSeeder::class,
             ScreeningSeeder::class,
+            TicketSeeder::class,
             MovieSeeder::class, 
+            GenreSeeder::class,
         ]);
-        
-    }
-
-    
+        }
 }

@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->integer('capacity');
             $table->string('screen_size');
-            $table->foreignId('screening_id')->constrained('screenings')->onDelete('cascade');
+            $table->foreignId('cinema_id')->constrained('cinemas')->onDelete('cascade');
             $table->timestamps();
         });
     }

@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class HallSeeder extends Seeder
 {
@@ -17,20 +18,21 @@ class HallSeeder extends Seeder
                 'name' => 'Hall 1',
                 'capacity' => 100,
                 'screen_size' => 'Large',
-                'screening_id' => 1,
+                'cinema_id' => 1,
             ],
             [
                 'name' => 'Hall 2',
                 'capacity' => 80,
                 'screen_size' => 'Medium',
-                'screening_id' => 2,
+                'cinema_id' => 1,
             ],
             [
                 'name' => 'Hall 3',
                 'capacity' => 50,
                 'screen_size' => 'Small',
-                'screening_id' => 3,
+                'cinema_id' => 2,
             ],
         ];
+        DB::table('halls')->insert($halls);
     }
 }

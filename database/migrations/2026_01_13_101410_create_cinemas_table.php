@@ -17,7 +17,6 @@ return new class extends Migration
             $table->string('adress');
             $table->integer('amount_of_halls');
             $table->decimal('price', 8, 2);
-            $table->foreignId('hall_id')->constrained('halls')->onDelete('cascade');
             $table->timestamps();
         });
     }

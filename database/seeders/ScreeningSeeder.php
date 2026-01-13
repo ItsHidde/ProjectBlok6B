@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class ScreeningSeeder extends Seeder
 {
@@ -29,5 +30,6 @@ class ScreeningSeeder extends Seeder
                 'hall_id' => 3,
             ],
         ];
+        DB::table('screenings')->insert($screenings);
     }
 }

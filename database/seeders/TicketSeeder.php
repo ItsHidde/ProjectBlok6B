@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class TicketSeeder extends Seeder
 {
@@ -32,5 +33,6 @@ class TicketSeeder extends Seeder
                 'screening_id' => 2,
             ],
         ];
+        DB::table('tickets')->insert($tickets);
     }
 }

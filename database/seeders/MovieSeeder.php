@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class MovieSeeder extends Seeder
 {
@@ -35,5 +36,6 @@ class MovieSeeder extends Seeder
                 'screening_id' => 3,
             ],
         ];
+        DB::table('movies')->insert($movies);
     }
 }
