@@ -1,0 +1,36 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class TicketSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $tickets = [
+            [
+                'seat_number' => 'A1',
+                'price' => 10.00,
+                'status' => 'available',
+                'screening_id' => 1,
+            ],
+            [
+                'seat_number' => 'A2',
+                'price' => 10.00,
+                'status' => 'available',
+                'screening_id' => 1,
+            ],
+            [
+                'seat_number' => 'B1',
+                'price' => 12.50,
+                'status' => 'sold',
+                'screening_id' => 2,
+            ],
+        ];
+    }
+}
