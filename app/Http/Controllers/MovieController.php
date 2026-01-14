@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\MovieStoreRequest;
 use App\Models\Movie;
+use App\Models\Screening;
 use Illuminate\Http\Request;
 
 class MovieController extends Controller
@@ -12,7 +14,8 @@ class MovieController extends Controller
      */
     public function index()
     {
-        //
+        $movies = Movie::all();
+        return view('movies.index', compact('movies'));
     }
 
     /**
@@ -20,15 +23,17 @@ class MovieController extends Controller
      */
     public function create()
     {
-        //
+        $screenings = Screening::all();
+        return view('movies.create', compact('screenings'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(MovieStoreRequest $request)
     {
-        //
+        Movie::create($request->validated());
+        return redirect()->route('movies.index')->with('success', 'Movie created successfully.');
     }
 
     /**
@@ -36,7 +41,7 @@ class MovieController extends Controller
      */
     public function show(Movie $movie)
     {
-        //
+        return view('movies.show', compact('movie'));
     }
 
     /**
@@ -44,15 +49,16 @@ class MovieController extends Controller
      */
     public function edit(Movie $movie)
     {
-        //
+        return view('movies.edit', compact('movie'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Movie $movie)
+    public function update(MovieStoreRequest $request, Movie $movie)
     {
-        //
+        $movie->update($request->validated());
+        return redirect()->route('movies.index')->with('success', 'Movie updated successfully.');
     }
 
     /**
@@ -60,6 +66,7 @@ class MovieController extends Controller
      */
     public function destroy(Movie $movie)
     {
-        //
+        $movie->delete();
+        return redirect()->route('movies.index')->with('success', 'Movie deleted successfully.');
     }
 }

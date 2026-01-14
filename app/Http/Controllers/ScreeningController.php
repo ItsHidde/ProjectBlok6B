@@ -12,7 +12,7 @@ class ScreeningController extends Controller
      */
     public function index()
     {
-        //
+        
     }
 
     /**

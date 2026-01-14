@@ -18,6 +18,17 @@ Route::middleware(['auth'])->group(function () {
     Route::get('settings/password', [Settings\PasswordController::class, 'edit'])->name('settings.password.edit');
     Route::put('settings/password', [Settings\PasswordController::class, 'update'])->name('settings.password.update');
     Route::get('settings/appearance', [Settings\AppearanceController::class, 'edit'])->name('settings.appearance.edit');
+    
+    Route::get('/movies/create', [App\Http\Controllers\MovieController::class, 'create'])->name('movies.create');
+    Route::post('/movies', [App\Http\Controllers\MovieController::class, 'store'])->name('movies.store');
+    Route::get('/moves/edit/{movie}', [App\Http\Controllers\MovieController::class, 'edit'])->name('movies.edit');
+    Route::put('/movies/{movie}', [App\Http\Controllers\MovieController::class, 'update'])->name('movies.update');
+    Route::delete('/movies/{movie}', [App\Http\Controllers\MovieController::class, 'destroy'])->name('movies.destroy');
 });
 
+
 require __DIR__.'/auth.php';
+
+
+Route::get('/movies', [App\Http\Controllers\MovieController::class, 'index'])->name('movies.index');
+Route::get('/movies/{movie}', [App\Http\Controllers\MovieController::class, 'show'])->name('movies.show');
