@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('director');
             $table->string('duration');
             $table->integer('age_rating');
-            $table->foreignId('screening_id')->constrained('screenings')->onDelete('cascade');
+            $table->foreignId('genre_id')->constrained('genres')->onDelete('cascade');
             $table->timestamps();
         });
     }

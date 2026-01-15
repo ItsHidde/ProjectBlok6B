@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ScreeningStoreRequest;
+use App\Models\Cinema;
+use App\Models\Hall;
+use App\Models\Movie;
 use App\Models\Screening;
 use Illuminate\Http\Request;
 
@@ -12,7 +16,8 @@ class ScreeningController extends Controller
      */
     public function index()
     {
-        
+        $screenings = Screening::all();
+        return view('screenings.index', compact('screenings'));
     }
 
     /**
@@ -20,15 +25,19 @@ class ScreeningController extends Controller
      */
     public function create()
     {
-        //
+        $movies = Movie::all();
+        $halls = Hall::all();
+        $cinemas = Cinema::with('halls')->get();
+        return view('screenings.create', compact('movies', 'halls', 'cinemas'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(ScreeningStoreRequest $request)
     {
-        //
+        Screening::create($request->validated());
+        return redirect()->route('screenings.index')->with('success', 'Screening created successfully.');
     }
 
     /**
@@ -36,7 +45,7 @@ class ScreeningController extends Controller
      */
     public function show(Screening $screening)
     {
-        //
+        return view('screenings.show', compact('screening'));
     }
 
     /**
@@ -44,15 +53,16 @@ class ScreeningController extends Controller
      */
     public function edit(Screening $screening)
     {
-        //
+        return view('screenings.edit', compact('screening'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Screening $screening)
+    public function update(ScreeningStoreRequest $request, Screening $screening)
     {
-        //
+        $screening->update($request->validated());
+        return redirect()->route('screenings.index')->with('success', 'Screening updated successfully.');
     }
 
     /**
@@ -60,6 +70,7 @@ class ScreeningController extends Controller
      */
     public function destroy(Screening $screening)
     {
-        //
+        $screening->delete();
+        return redirect()->route('screenings.index')->with('success', 'Screening deleted successfully.');
     }
 }

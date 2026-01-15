@@ -23,8 +23,7 @@ class MovieController extends Controller
      */
     public function create()
     {
-        $screenings = Screening::all();
-        return view('movies.create', compact('screenings'));
+        return view('movies.create');
     }
 
     /**

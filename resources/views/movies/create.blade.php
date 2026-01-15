@@ -20,16 +20,6 @@
             <label for="age_rating" class="block text-black font-semibold mb-2">Leeftijdscategorie</label>
             <input type="text" name="age_rating" id="age_rating" class="w-full border border-gray-300 rounded-md p-2 text-black font-medium" required>
         </div>
-
-        <div class="mb-4">
-            <label for="screening" class="block text-black font-semibold mb-2">Screening</label>
-            <select name="screening_id" id="screening" class="w-full border border-gray-300 rounded-md p-2 text-black font-medium" required>
-                <option value="">-- Select a Screening --</option>
-                @foreach ($screenings as $screening)
-                    <option value="{{ $screening->id }}">{{ $screening->screening_date }} - {{ $screening->screening_time }}</option>
-                @endforeach
-            </select>
-        </div>
         <div class="flex justify-end">
             <button type="submit" class="bg-blue-600 text-white font-semibold px-4 py-2 rounded-md hover:bg-blue-700">Opslaan</button>
         </div>

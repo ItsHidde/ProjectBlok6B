@@ -29,12 +29,11 @@
     <!-- Header -->
     <header class="bg-slate-800 shadow sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <h1 class="text-2xl font-bold text-primary">🎬 Cinema</h1>
+            <a href="/"><h1 class="text-2xl font-bold text-primary">🎬 Cinema</h1></a>
             <nav class="text-sm flex gap-6">
                 <a href="/" class="hover:text-primary transition">Home</a>
                 <a href="/movies" class="hover:text-primary transition">Films</a>
                 <a href="/screenings" class="hover:text-primary transition">Voorstellingen</a>
-                <a href="/bookings" class="hover:text-primary transition">Mijn Boekingen</a>
                 <a href="/login" class="hover:text-primary transition">Inloggen</a>
             </nav>
         </div>

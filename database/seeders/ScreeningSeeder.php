@@ -15,19 +15,22 @@ class ScreeningSeeder extends Seeder
     {
         $screenings = [
             [
+                'movie_id' => 1,
+                'hall_id' => 1,
                 'screening_date' => '2024-07-01',
                 'screening_time' => '18:00:00',
-                'hall_id' => 1,
             ],
             [
+                'movie_id' => 2,
+                'hall_id' => 2,
                 'screening_date' => '2024-07-01',
                 'screening_time' => '20:30:00',
-                'hall_id' => 2,
             ],
             [
+                'movie_id' => 3,
+                'hall_id' => 3,
                 'screening_date' => '2024-07-02',
                 'screening_time' => '19:00:00',
-                'hall_id' => 3,
             ],
         ];
         DB::table('screenings')->insert($screenings);

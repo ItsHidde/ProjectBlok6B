@@ -26,7 +26,6 @@ class MovieStoreRequest extends FormRequest
             'director' => 'required|string|max:255',
             'duration' => 'required|string',
             'age_rating' => 'required|string',
-            'screening_id' => 'required|exists:screenings,id',
         ];
     }
 }
