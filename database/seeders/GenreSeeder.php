@@ -17,17 +17,14 @@ class GenreSeeder extends Seeder
             [
                 'name' => 'Action',
                 'description' => 'Fast-paced movies with a lot of physical activities and stunts.',
-                'movie_id' => 1,
             ],
             [
                 'name' => 'Comedy',
                 'description' => 'Movies designed to make the audience laugh.',
-                'movie_id' => 2,
             ],
             [
                 'name' => 'Drama',
                 'description' => 'Serious, narrative-focused movies that explore realistic characters and settings.',
-                'movie_id' => 3,
             ],
         ];
         DB::table('genres')->insert($genres);

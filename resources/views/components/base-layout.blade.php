@@ -34,7 +34,16 @@
                 <a href="/" class="hover:text-primary transition">Home</a>
                 <a href="/movies" class="hover:text-primary transition">Films</a>
                 <a href="/screenings" class="hover:text-primary transition">Voorstellingen</a>
-                <a href="/login" class="hover:text-primary transition">Inloggen</a>
+                <a href="/tickets" class="hover:text-primary transition">Tickets</a>
+                @auth
+                    <a href="/dashboard" class="hover:text-primary transition">{{ Auth::user()->name }}</a>
+                    <form method="POST" action="{{ route('logout') }}" style="display: inline;">
+                        @csrf
+                        <button type="submit" class="hover:text-primary transition">Uitloggen</button>
+                    </form>
+                @else
+                    <a href="/login" class="hover:text-primary transition">Inloggen</a>
+                @endauth
             </nav>
         </div>
     </header>

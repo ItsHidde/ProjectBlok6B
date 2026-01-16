@@ -15,6 +15,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Create admin user
+        User::factory()->create([
+            'name' => 'Admin User',
+            'email' => 'admin@example.com',
+            'role' => 'admin',
+        ]);
+
         User::factory(10)->create();
 
         User::factory()->create([
@@ -23,13 +30,13 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call([
-           
+
             CinemaSeeder::class,
-             HallSeeder::class,
+            HallSeeder::class,
+            GenreSeeder::class,
             MovieSeeder::class,
             ScreeningSeeder::class,
             TicketSeeder::class,
-            GenreSeeder::class,
         ]);
     }
 }

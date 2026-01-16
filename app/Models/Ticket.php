@@ -11,6 +11,8 @@ class Ticket extends Model
         'user_id',
         'seat_number',
         'price',
+        'status',
+        'user_id',
     ];
 
     public function screening()

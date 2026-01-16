@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ScreeningStoreRequest;
 use App\Models\Cinema;
+use App\Models\Genre;
 use App\Models\Hall;
 use App\Models\Movie;
 use App\Models\Screening;
@@ -14,10 +15,27 @@ class ScreeningController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $screenings = Screening::all();
-        return view('screenings.index', compact('screenings'));
+        $query = Screening::query();
+        
+        // Filter op genre (via movie relatie)
+        if ($request->filled('genre_id')) {
+            $query->whereHas('movie', 
+            function ($q) use ($request) {
+                $q->where('genre_id', $request->genre_id);
+            }
+            );
+        }
+        
+        // Filter op datum
+        if ($request->filled('screening_date')) {
+            $query->where('screening_date', $request->screening_date);
+        }
+        
+        $screenings = $query->get();
+        $genres = Genre::all();
+        return view('screenings.index', compact('screenings', 'genres'));
     }
 
     /**

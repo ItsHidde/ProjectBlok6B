@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('director');
             $table->string('duration');
             $table->integer('age_rating');
+            $table->decimal('price', 10, 2);
             $table->foreignId('genre_id')->constrained('genres')->onDelete('cascade');
             $table->timestamps();
         });

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\MovieStoreRequest;
+use App\Models\Genre;
 use App\Models\Movie;
 use App\Models\Screening;
 use Illuminate\Http\Request;
@@ -12,9 +13,21 @@ class MovieController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $movies = Movie::all();
+        $query = Movie::query();
+
+        // Filter op prijs
+        if ($request->filled('price')) {
+            $query->where('price', '<=', $request->price);
+        }
+
+        // Filter op leeftijdsgrens
+        if ($request->filled('age_rating')) {
+            $query->where('age_rating', '<=', $request->age_rating);
+        }
+
+        $movies = $query->get();
         return view('movies.index', compact('movies'));
     }
 
@@ -23,7 +36,8 @@ class MovieController extends Controller
      */
     public function create()
     {
-        return view('movies.create');
+        $genres = Genre::all();
+        return view('movies.create', compact('genres'));
     }
 
     /**

@@ -19,18 +19,21 @@ class TicketSeeder extends Seeder
                 'price' => 10.00,
                 'status' => 'available',
                 'screening_id' => 1,
+                'user_id' => 1,
             ],
             [
                 'seat_number' => 'A2',
                 'price' => 10.00,
                 'status' => 'available',
                 'screening_id' => 1,
+                'user_id' => 2,
             ],
             [
                 'seat_number' => 'B1',
                 'price' => 12.50,
                 'status' => 'sold',
                 'screening_id' => 2,
+                'user_id' => 1,
             ],
         ];
         DB::table('tickets')->insert($tickets);
